@@ -62,10 +62,10 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
-        // Nécessaire pour inclure les natives de tess-two (OCR hors ligne)
-        jniLibs {
-            pickFirsts += "*/*/*.so"
-        }
+        // jniLibs pickFirsts désactivé (était pour les natives de tess-two, dépendance retirée)
+        // jniLibs {
+        //     pickFirsts += "*/*/*.so"
+        // }
     }
 }
 
@@ -79,9 +79,11 @@ dependencies {
 
 
     // --- OCR hors ligne (Tesseract / tess-two) ---
-    // tess-two n'est plus sur Maven Central ; si le build échoue,
-    // ajoutez le repository jcenter-like ou récupérez l'AAR sur GitHub (rmtheis/tess-two).
-    implementation 'com.rmtheis:tess-two:9.1.0'
+    // DÉSACTIVÉ : tess-two n'est plus sur Maven Central (jcenter fermé depuis 2022).
+    // L'OCR hors ligne est temporairement indisponible. Pour le réactiver,
+    // trouvez un repository Maven hébergeant com.rmtheis:tess-two:9.1.0
+    // ou remplacez par une autre dépendance OCR (ex: ML Kit comme dans v2.0).
+    // implementation 'com.rmtheis:tess-two:9.1.0'
 
     // AndroidX PDF document API
     implementation 'androidx.documentfile:documentfile:1.0.1'
