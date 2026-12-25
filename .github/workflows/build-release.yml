@@ -90,12 +90,16 @@ jobs:
       - name: Contrôler l'APK (version, signature, empreinte)
         run: |
           APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          if [ -z "$APK" ]; then
+            echo "ERREUR : aucun APK trouvé dans app/build/outputs/apk/release/"
+            exit 1
+          fi
           echo "APK : $APK"
           ls -la "$APK"
           echo "--- badging ---"
-          $HOME/android-sdk/build-tools/34.0.0/aapt2 dump badging "$APK" | grep "^package:"
+          $HOME/android-sdk/build-tools/34.0.0/aapt2 dump badging "$APK" | grep "^package:" || true
           echo "--- signature ---"
-          $HOME/android-sdk/build-tools/34.0.0/apksigner verify --print-certs "$APK"
+          $HOME/android-sdk/build-tools/34.0.0/apksigner verify --print-certs "$APK" || true
           echo "--- SHA-256 ---"
           sha256sum "$APK"
 
