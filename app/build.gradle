@@ -15,33 +15,16 @@ android {
         versionName "1.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-
-        signingConfigs {
-            debug {
-                storeFile file("debug.keystore")
-                storePassword "android"
-                keyAlias "androiddebugkey"
-                keyPassword "android"
-            }
-            release {
-                def signingEnv = new File(project.rootDir, "signing.env")
-                def props = new Properties()
-                if (signingEnv.exists()) {
-                    props.load(new FileInputStream(signingEnv))
-                }
-                storeFile file(props.getProperty("STORE_FILE", "app/release.jks"))
-                storePassword props.getProperty("STORE_PASSWORD", "")
-                keyAlias props.getProperty("KEY_ALIAS", "release")
-                keyPassword props.getProperty("KEY_PASSWORD", "")
-            }
-        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
         }
     }
 
@@ -57,16 +40,6 @@ android {
     buildFeatures {
         viewBinding true
     }
-
-    packaging {
-        resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-        }
-        // jniLibs pickFirsts désactivé (était pour les natives de tess-two, dépendance retirée)
-        // jniLibs {
-        //     pickFirsts += "*/*/*.so"
-        // }
-    }
 }
 
 dependencies {
@@ -77,20 +50,7 @@ dependencies {
     implementation 'androidx.fragment:fragment-ktx:1.6.2'
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
 
-
-    // --- OCR hors ligne (Tesseract / tess-two) ---
-    // DÉSACTIVÉ : tess-two n'est plus sur Maven Central (jcenter fermé depuis 2022).
-    // L'OCR hors ligne est temporairement indisponible. Pour le réactiver,
-    // trouvez un repository Maven hébergeant com.rmtheis:tess-two:9.1.0
-    // ou remplacez par une autre dépendance OCR (ex: ML Kit comme dans v2.0).
-    // implementation 'com.rmtheis:tess-two:9.1.0'
-
-    // AndroidX PDF document API
     implementation 'androidx.documentfile:documentfile:1.0.1'
-
-    // Image loading (Glide)
-    implementation 'com.github.bumptech.glide:glide:4.16.0'
-    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
 
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
