@@ -65,9 +65,31 @@ secrets et peuvent être committés.
 
 ## 🛠️ Build
 
-Ce sandbox ne contient pas le SDK Android. La compilation doit se faire sur une
-machine équipée d'Android Studio ou avec le toolchain restauré
-(`restore_toolchain.sh`).
+Deux options :
+
+### Option A — GitHub Actions CI (recommandée, fonctionne immédiatement)
+
+Le workflow `.github/workflows/build-release.yml` compile l'APK release signé
+sur un runner GitHub (`ubuntu-latest`, 7 Go RAM) qui a accès au SDK Android.
+
+**Avant la première exécution**, ajoutez 3 secrets dans le repo GitHub
+(Settings → Secrets and variables → Actions → New repository secret) :
+
+| Secret | Description | Exemple |
+|--------|-------------|---------|
+| `SIGNING_STORE_PASSWORD` | Mot de passe du keystore de signature | `votre_mdp_keystore` |
+| `SIGNING_KEY_ALIAS` | Alias de la clé (défaut `release`) | `release` |
+| `SIGNING_KEY_PASSWORD` | Mot de passe de la clé | `votre_mdp_cle` |
+
+Puis lancez le workflow : onglet **Actions** → **Build Release APK** →
+**Run workflow**. L'APK produite est téléchargeable depuis l'onglet
+**Artifacts** de l'exécution (`ScreenshotToPDF-release-apk`).
+
+### Option B — Build local
+
+Nécessite une machine avec le SDK Android (Android Studio ou toolchain
+restauré via `restore_toolchain.sh`). Le sandbox actuel ne contient ni JDK, ni
+SDK Android, et ne peut pas les télécharger (hôtes réseau restreints).
 
 ```bash
 # 1. Configurer la signature (obligatoire pour les mises à jour)
