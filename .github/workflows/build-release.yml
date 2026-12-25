@@ -87,21 +87,21 @@ jobs:
           path: build.log
           retention-days: 30
 
-      - name: Lister l'APK produite
+      - name: Localiser et lister l'APK produite
         run: |
-          ls -la app/build/outputs/apk/release/ || true
-          APK=$(ls app/build/outputs/apk/release/*.apk 2>/dev/null | head -1)
-          if [ -n "$APK" ]; then
-            echo "APK trouvée : $APK"
-            ls -la "$APK"
-            sha256sum "$APK" || true
-          else
-            echo "ATTENTION : aucun APK trouvé dans app/build/outputs/apk/release/"
-          fi
+          echo "=== Recherche de tous les APK ==="
+          find app/build -name "*.apk" -type f 2>/dev/null || true
+          echo "=== Contenu de app/build/outputs/apk/ ==="
+          find app/build/outputs/apk -type f 2>/dev/null || true
+          echo "=== SHA-256 des APK ==="
+          find app/build -name "*.apk" -type f 2>/dev/null | while read apk; do
+            echo "$apk : $(sha256sum "$apk" | cut -d' ' -f1)"
+          done
 
       - name: Publier l'APK comme artefact
         uses: actions/upload-artifact@v4
         with:
           name: ScreenshotToPDF-release-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: |
+            app/build/**/*.apk
           retention-days: 30
