@@ -87,21 +87,16 @@ jobs:
           path: build.log
           retention-days: 30
 
-      - name: Localiser et lister l'APK produite
+      - name: Diagnostiquer ce que Gradle a produit
         run: |
-          echo "=== Recherche de tous les APK ==="
-          find app/build -name "*.apk" -type f 2>/dev/null || true
-          echo "=== Contenu de app/build/outputs/apk/ ==="
-          find app/build/outputs/apk -type f 2>/dev/null || true
-          echo "=== SHA-256 des APK ==="
-          find app/build -name "*.apk" -type f 2>/dev/null | while read apk; do
-            echo "$apk : $(sha256sum "$apk" | cut -d' ' -f1)"
-          done
+          echo "=== Contenu de app/build/ ==="
+          find app/build -type f 2>/dev/null | head -100 || true
+          echo "=== Tous les fichiers binaires ==="
+          find app/build -type f \( -name "*.apk" -o -name "*.aab" -o -name "*.zip" \) 2>/dev/null || true
 
-      - name: Publier l'APK comme artefact
+      - name: Publier tout le dossier build comme artefact de diagnostic
         uses: actions/upload-artifact@v4
         with:
-          name: ScreenshotToPDF-release-apk
-          path: |
-            app/build/**/*.apk
+          name: build-output
+          path: app/build/outputs/
           retention-days: 30
