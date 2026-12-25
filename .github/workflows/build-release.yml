@@ -67,10 +67,20 @@ jobs:
       - name: Ajuster la mémoire Gradle (7 Go RAM sur le runner)
         run: sed -i 's/-Xmx256m/-Xmx1536m/' gradle.properties
 
+      - name: Installer Gradle 8.2 officiel (remplace le wrapper corrompu du zip)
+        run: |
+          mkdir -p $HOME/gradle
+          cd $HOME/gradle
+          curl -sL -o gradle-8.2-bin.zip https://services.gradle.org/distributions/gradle-8.2-bin.zip
+          unzip -q gradle-8.2-bin.zip
+          rm gradle-8.2-bin.zip
+          echo "GRADLE_HOME=$HOME/gradle/gradle-8.2" >> $GITHUB_ENV
+          echo "$HOME/gradle/gradle-8.2/bin" >> $GITHUB_PATH
+          echo "Gradle installé : $(gradle --version | head -1)"
+
       - name: Construire l'APK release signé (avec logs détaillés)
         run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease --stacktrace --info --no-daemon \
+          gradle assembleRelease --stacktrace --info --no-daemon \
             -x lintVitalRelease -x lintVitalAnalyzeRelease \
             -Dorg.gradle.workers.max=1 \
             -Dorg.gradle.daemon=false 2>&1 | tee build.log
