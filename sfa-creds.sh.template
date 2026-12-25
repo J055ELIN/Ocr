@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+###############################################################################
+# sfa-creds.sh — Identifiants Filebrowser (mode 600, NE JAMAIS publier)
+#
+# Copier vers sfa-creds.sh et remplir :
+#   cp sfa-creds.sh.template sfa-creds.sh
+#   chmod 600 sfa-creds.sh
+###############################################################################
+
+export SFA_USER="votre_login_filebrowser"
+export SFA_PASS="votre_mot_de_passe_filebrowser"
