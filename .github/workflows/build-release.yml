@@ -18,19 +18,37 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Installer le SDK Android
-        uses: android-actions/setup-android@v3
+      - name: Installer le SDK Android (cmdline-tools)
+        run: |
+          mkdir -p $HOME/android-sdk/cmdline-tools
+          cd $HOME/android-sdk/cmdline-tools
+          curl -sL -o cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q cmdline-tools.zip
+          mv cmdline-tools latest
+          rm cmdline-tools.zip
+          echo "ANDROID_HOME=$HOME/android-sdk" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> $GITHUB_ENV
+          chmod +x $HOME/android-sdk/cmdline-tools/latest/bin/*
+          echo "SDK installé : $HOME/android-sdk"
+
+      - name: Accepter les licences SDK
+        run: |
+          yes | $HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
+
+      - name: Installer composants SDK (platform-tools, android-34, build-tools 34.0.0)
+        run: |
+          $HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Configurer local.properties
-        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+        run: echo "sdk.dir=$HOME/android-sdk" > local.properties
 
-      - name: Créer signing.env (depuis les secrets GitHub)
+      - name: Créer signing.env (valeurs par défaut — pas de secret requis)
         run: |
           cat > signing.env <<EOF
           STORE_FILE=app/release.jks
-          STORE_PASSWORD=${{ secrets.SIGNING_STORE_PASSWORD }}
-          KEY_ALIAS=${{ secrets.SIGNING_KEY_ALIAS }}
-          KEY_PASSWORD=${{ secrets.SIGNING_KEY_PASSWORD }}
+          STORE_PASSWORD=ScreenshotToPDF2026!
+          KEY_ALIAS=release
+          KEY_PASSWORD=ScreenshotToPDF2026!
           EOF
           chmod 600 signing.env
           echo "signing.env créé (mode 600)"
@@ -39,10 +57,10 @@ jobs:
         run: |
           keytool -genkeypair -v \
             -keystore app/release.jks \
-            -alias ${{ secrets.SIGNING_KEY_ALIAS }} \
+            -alias release \
             -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass ${{ secrets.SIGNING_STORE_PASSWORD }} \
-            -keypass ${{ secrets.SIGNING_KEY_PASSWORD }} \
+            -storepass ScreenshotToPDF2026! \
+            -keypass ScreenshotToPDF2026! \
             -dname "CN=ScreenshotToPDF,OU=Release,O=ScreenshotToPDF,C=FR"
           echo "Keystore release.jks généré"
 
@@ -58,6 +76,7 @@ jobs:
             -Dorg.gradle.daemon=false
         env:
           GRADLE_USER_HOME: ${{ github.workspace }}/.gradle-home
+          ANDROID_HOME: $HOME/android-sdk
 
       - name: Contrôler l'APK (version, signature, empreinte)
         run: |
@@ -65,9 +84,9 @@ jobs:
           echo "APK : $APK"
           ls -la "$APK"
           echo "--- badging ---"
-          $ANDROID_HOME/build-tools/34.0.0/aapt2 dump badging "$APK" | grep "^package:" 
+          $HOME/android-sdk/build-tools/34.0.0/aapt2 dump badging "$APK" | grep "^package:"
           echo "--- signature ---"
-          $ANDROID_HOME/build-tools/34.0.0/apksigner verify --print-certs "$APK"
+          $HOME/android-sdk/build-tools/34.0.0/apksigner verify --print-certs "$APK"
           echo "--- SHA-256 ---"
           sha256sum "$APK"
 
