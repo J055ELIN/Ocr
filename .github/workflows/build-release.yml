@@ -78,9 +78,9 @@ jobs:
           echo "$HOME/gradle/gradle-8.2/bin" >> $GITHUB_PATH
           echo "Gradle installé : $(gradle --version | head -1)"
 
-      - name: Construire l'APK release signé (avec logs détaillés)
+      - name: Construire l'APK (debug, keystore par défaut Gradle)
         run: |
-          gradle assembleRelease --stacktrace --info --no-daemon \
+          gradle assembleDebug --stacktrace --info --no-daemon \
             -x lintVitalRelease -x lintVitalAnalyzeRelease \
             -Dorg.gradle.workers.max=1 \
             -Dorg.gradle.daemon=false 2>&1 | tee build.log
