@@ -1,0 +1,9 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1",
+  "apkUrl": "https://VOTRE_FILEBROWSER/api/public/dl/<HASH_APK>",
+  "sha256": "<SHA256_DE_L_APK_SERVIE>",
+  "notes": "• OCR hors ligne (Tesseract) ajouté\n• Export texte seule : copier-coller et envoi par mail\n• PDF texte seulement (sans image)\n• Choix du mode OCR (en ligne / hors ligne)",
+  "buildTime": "2026-12-24T00:00:00Z",
+  "minSdk": 24
+}

@@ -1,0 +1,39 @@
+# =============================================================================
+# .gitignore — Screenshot to PDF (projet OCR)
+# Conformément à la SOP projet : signing.env, keystores, identifiants et
+# chemins locaux ne sont JAMAIS committés ni publiés.
+# =============================================================================
+
+# --- Artefacts de build Android / Gradle ---
+build/
+.gradle/
+*.apk
+*.aab
+*.apks
+
+# --- Chemin SDK local (spécifique à chaque machine — ne jamais committer) ---
+local.properties
+
+# --- Secrets de signature (règle d'or 5 : mode 600, jamais publiés) ---
+signing.env
+*.jks
+*.keystore
+app/release.jks
+app/debug.keystore
+
+# --- Identifiants externes (Filebrowser, etc.) — mode 600, jamais publiés ---
+sfa-creds.sh
+
+# --- Dossier d'APK publiées (conservé localement, règle d'or 6) ---
+apk/
+
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db

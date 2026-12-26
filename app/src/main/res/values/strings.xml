@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Screenshot to PDF</string>
+    <string name="btn_choose_image">Choisir une capture d\'écran</string>
+    <string name="btn_take_photo">Prendre une photo</string>
+    <string name="btn_convert">Convertir en PDF</string>
+    <string name="btn_save_pdf">Enregistrer le PDF</string>
+    <string name="btn_share_pdf">Partager le PDF</string>
+    <string name="btn_pdf_text_only">PDF texte seulement</string>
+    <string name="btn_copy_text">Copier le texte</string>
+    <string name="btn_share_text">Envoyer par mail (texte seule)</string>
+    <string name="btn_retry">Recommencer</string>
+    <string name="label_original_image">Image originale</string>
+    <string name="label_extracted_text">Texte extrait (OCR)</string>
+    <string name="label_edited_text">Texte réorganisé (modifiable)</string>
+    <string name="hint_edit_text">Modifiez le texte ici…</string>
+    <string name="status_processing">Traitement en cours…</string>
+    <string name="status_ocr_done">OCR terminé. Vérifiez le texte ci-dessous.</string>
+    <string name="status_pdf_ready">PDF prêt à être enregistré.</string>
+    <string name="error_no_image">Veuillez sélectionner une image d\'abord.</string>
+    <string name="error_ocr_failed">Échec de la reconnaissance du texte.</string>
+    <string name="error_pdf_failed">Échec de la création du PDF.</string>
+    <string name="permission_camera">Accès à la caméra requis.</string>
+    <string name="permission_storage">Accès au stockage requis pour enregistrer le PDF.</string>
+    <string name="title_activity_result">Résultat et PDF</string>
+    <string name="dialog_save_title">Enregistrer le PDF</string>
+    <string name="dialog_save_message">Nom du fichier :</string>
+    <string name="label_ocr_mode">Mode OCR :</string>
+    <string name="ocr_mode_online">En ligne (ML Kit)</string>
+    <string name="ocr_mode_offline">Hors ligne (Tesseract)</string>
+    <string name="text_copied">Texte copié dans le presse-papier</string>
+    <string name="export_title">Choisir l\'export</string>
+    <string name="export_pdf_image">PDF avec image + texte</string>
+    <string name="export_pdf_text">PDF texte seulement</string>
+    <string name="export_text_only">Texte seule (copier / mail)</string>
+    <string name="offline_data_missing">Fichier de langue Tesseract manquant. Placez fra.traineddata dans app/src/main/assets/ocr/ puis recompilez.</string>
+</resources>
