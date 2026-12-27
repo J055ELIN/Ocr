@@ -1,0 +1,13 @@
+# Secrets : ne jamais committer
+signing.env
+*.jks
+*.keystore
+local.properties
+# Sorties de build
+build/
+.gradle/
+.kotlin/
+apk/
+*.apk
+.idea/
+*.iml

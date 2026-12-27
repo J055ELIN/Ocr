@@ -1,0 +1,7 @@
+{
+  "versionCode": 9,
+  "versionName": "1.8",
+  "apkUrl": "https://github.com/J055ELIN/Ocr/releases/download/v1.8/ScreenshotToPDF-v1.8-vc9-release.apk",
+  "sha256": "ba4a5d2f5f7b81339ec382dd3f3ead199ecbaf2167f2d2b069dfeae3596e37d9",
+  "notes": "v1.8 : grandes captures (hauteur extrême) lues par bandes, OCR et PDF sans limite de hauteur. Nouvelle clé de signature : désinstaller l'ancienne version avant d'installer celle-ci."
+}

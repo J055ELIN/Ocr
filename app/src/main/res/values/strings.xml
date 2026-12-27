@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Screenshot to PDF</string>
+    <string name="title">Captures en PDF</string>
+    <string name="subtitle">Choisissez vos captures, le texte est reconnu hors ligne.</string>
+    <string name="btn_pick">Choisir des captures</string>
+    <string name="btn_run">Créer le PDF et lire le texte</string>
+    <string name="btn_share_pdf">Partager le PDF</string>
+    <string name="btn_copy_text">Copier le texte</string>
+    <string name="status_none">Aucune capture sélectionnée.</string>
+    <string name="status_selected">%d capture(s) sélectionnée(s).</string>
+    <string name="status_reading">Lecture de la capture %1$d sur %2$d…</string>
+    <string name="status_ocr">Reconnaissance du texte %1$d sur %2$d…</string>
+    <string name="status_pdf">Création du PDF…</string>
+    <string name="status_done">Terminé. Fichier : %s</string>
+    <string name="status_error">Erreur : %s</string>
+    <string name="status_unreadable">Image illisible : %s</string>
+    <string name="status_no_text">Aucun texte détecté dans les captures.</string>
+    <string name="text_placeholder">Le texte reconnu apparaîtra ici.</string>
+    <string name="copied">Texte copié dans le presse-papiers.</string>
+    <string name="share_title">Partager le PDF</string>
+    <string name="page_header">--- Capture %d ---</string>
+    <string name="status_too_big">Capture trop grande pour la mémoire de cet appareil.</string>
+    <string name="btn_update">Vérifier les mises à jour</string>
+    <string name="update_checking">Recherche de mise à jour…</string>
+    <string name="update_none">Application à jour (version code %d).</string>
+    <string name="update_failed">Mise à jour impossible : %s</string>
+    <string name="update_title">Mise à jour %s disponible</string>
+    <string name="update_default_notes">Une nouvelle version est disponible.</string>
+    <string name="update_install">Télécharger et installer</string>
+    <string name="update_later">Plus tard</string>
+    <string name="update_downloading">Téléchargement de la mise à jour…</string>
+    <string name="update_allow_source">Autorisez l\'installation depuis cette application, puis relancez la mise à jour.</string>
+</resources>
